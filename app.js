@@ -456,16 +456,18 @@ function initNavbar() {
         });
     }
 
-    // Observador para resaltar sección activa en menú
-    const sections = document.querySelectorAll('section[id]');
+    // Observador para resaltar sección activa en menú (incluyendo bloques agrupados)
+    const sections = document.querySelectorAll('section[data-nav-section][id]');
     const navItems = document.querySelectorAll('.nav-link');
 
-    window.addEventListener('scroll', () => {
-        let current = '';
+    const updateActiveNav = () => {
+        if (!sections.length) return;
+
+        let current = sections[0].getAttribute('id');
+        const scrollPosition = window.scrollY + 140;
+
         sections.forEach(section => {
-            const top = section.offsetTop - 120;
-            const height = section.offsetHeight;
-            if (window.scrollY >= top && window.scrollY < top + height) {
+            if (scrollPosition >= section.offsetTop) {
                 current = section.getAttribute('id');
             }
         });
@@ -476,7 +478,11 @@ function initNavbar() {
                 item.classList.add('active');
             }
         });
-    }, { passive: true });
+    };
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    window.addEventListener('hashchange', updateActiveNav);
+    updateActiveNav();
 }
 
 function initFooterYear() {

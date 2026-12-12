@@ -150,25 +150,28 @@ button {
 }
 
 .nav-container {
-    max-width: var(--container-max);
+    max-width: 1380px;
     margin: 0 auto;
     padding: 0.85rem 1.5rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
 }
 
 .nav-brand {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    flex-shrink: 0;
 }
 
 .brand-signature {
-    font-size: 2.1rem;
+    font-size: 2rem;
     color: var(--text-primary);
     line-height: 1;
     letter-spacing: 0.02em;
+    white-space: nowrap;
     text-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
 }
 
@@ -186,17 +189,21 @@ button {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 1.75rem;
+    flex-wrap: nowrap;
+    gap: 1.1rem;
 }
 
 .nav-link {
-    font-size: 0.82rem;
+    font-size: 0.74rem;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
     text-transform: uppercase;
     color: var(--text-secondary);
     position: relative;
     padding: 0.4rem 0;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: color var(--transition-fast);
 }
 
@@ -228,6 +235,7 @@ button {
     display: flex;
     align-items: center;
     gap: 1rem;
+    flex-shrink: 0;
 }
 
 .nav-socials {
@@ -590,6 +598,17 @@ button {
     padding: 7rem 0;
     position: relative;
     border-top: 1px solid rgba(255, 255, 255, 0.04);
+    scroll-margin-top: 76px;
+}
+
+.inicio-group,
+.mpv-group,
+#sobre-mi,
+#galeria-eventos,
+#rider-tecnico,
+#historial-eventos,
+#contrataciones {
+    scroll-margin-top: 76px;
 }
 
 .section-header {
@@ -778,6 +797,41 @@ button {
     background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
     filter: blur(50px);
     pointer-events: none;
+}
+
+.mpv-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 1.75rem;
+}
+
+.mpv-subnav-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.48rem 1.15rem;
+    border-radius: var(--radius-full);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: rgba(56, 189, 248, 0.07);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    transition: all var(--transition-fast);
+}
+
+.mpv-subnav-pill:hover {
+    color: #ffffff;
+    background: rgba(56, 189, 248, 0.2);
+    border-color: var(--accent-blue);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.2);
+}
+
+.mpv-subsection {
+    border-top: 1px solid rgba(56, 189, 248, 0.12);
 }
 
 .mpv-showcase-grid {
@@ -1622,6 +1676,457 @@ button {
 }
 
 /* ==========================================================================
+   NUEVAS SECCIONES: DIEZ CUERDAS DÚO, SUNSET, EVENTOS & CONTRATACIÓN
+   ========================================================================== */
+.duo-section,
+.sunset-section,
+.events-history-section,
+.booking-section {
+    overflow: hidden;
+}
+
+.duo-section {
+    background: radial-gradient(ellipse at 50% 0%, #0f1320 0%, #070709 70%);
+}
+
+.sunset-section {
+    background: radial-gradient(ellipse at 50% 0%, #1c120d 0%, #070709 70%);
+}
+
+.events-history-section {
+    background: linear-gradient(180deg, #070709 0%, #0b0d14 100%);
+}
+
+.booking-section {
+    background: radial-gradient(ellipse at 50% 0%, #13111c 0%, #070709 70%);
+}
+
+.section-ambient-glow {
+    position: absolute;
+    top: -140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 620px;
+    height: 360px;
+    filter: blur(60px);
+    pointer-events: none;
+}
+
+.duo-glow {
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(212, 175, 55, 0.08) 45%, transparent 72%);
+}
+
+.sunset-glow {
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, rgba(234, 88, 12, 0.08) 45%, transparent 72%);
+}
+
+.booking-glow {
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, rgba(56, 189, 248, 0.06) 50%, transparent 72%);
+}
+
+.sunset-title-gradient {
+    background: linear-gradient(135deg, #ffffff 20%, #fde68a 60%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Tarjeta Showcase Placeholder (Diez Cuerdas Dúo & Sunset) */
+.placeholder-showcase-card {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3.25rem 2.5rem;
+    background: rgba(18, 20, 28, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.placeholder-showcase-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-blue), var(--accent-gold), transparent);
+}
+
+.sunset-card::before {
+    background: linear-gradient(90deg, transparent, #f59e0b, var(--accent-gold-light), transparent);
+}
+
+.placeholder-icon-badge {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1.25rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: var(--accent-blue);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.15);
+}
+
+.placeholder-icon-badge.sunset-icon {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #fbbf24;
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.18);
+}
+
+.placeholder-status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.9rem;
+    border-radius: var(--radius-full);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.placeholder-status-pill.sunset-pill {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.placeholder-status-pill.gold-pill {
+    color: var(--accent-gold-light);
+    background: rgba(212, 175, 55, 0.12);
+    border-color: rgba(212, 175, 55, 0.32);
+}
+
+.placeholder-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    color: var(--text-primary);
+    margin: 1rem 0 0.75rem;
+    letter-spacing: 0.04em;
+}
+
+.placeholder-text {
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+}
+
+.placeholder-text strong {
+    color: #ffffff;
+}
+
+.placeholder-slots-preview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.placeholder-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1rem;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.slot-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    box-shadow: 0 0 10px var(--accent-blue);
+    flex-shrink: 0;
+}
+
+.slot-dot.sunset-dot {
+    background: #fbbf24;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+}
+
+/* Sección Eventos · Historial de Eventos */
+.events-history-container {
+    max-width: 920px;
+    margin: 0 auto;
+    background: rgba(18, 20, 28, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+
+.events-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.75rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.events-history-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.events-history-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: var(--accent-blue);
+    flex-shrink: 0;
+}
+
+.events-history-heading h3 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--text-primary);
+    margin-bottom: 0.2rem;
+}
+
+.events-history-heading p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.timeline-empty-state {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-md);
+}
+
+.timeline-line-preview {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 84px;
+    padding: 4px 0;
+    flex-shrink: 0;
+}
+
+.timeline-line-preview::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent-blue), rgba(56, 189, 248, 0.15));
+}
+
+.timeline-node {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    border: 2px solid var(--accent-blue);
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-node:first-child {
+    background: var(--accent-blue);
+    box-shadow: 0 0 12px var(--accent-blue);
+}
+
+.timeline-empty-content h4 {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    margin-bottom: 0.45rem;
+}
+
+.timeline-empty-content p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+/* Estilos listos para cuando se agreguen ítems reales al Historial de Eventos */
+.timeline-event-item {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 1.5rem;
+    padding: 1.35rem 1.5rem;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-blue);
+    border-radius: var(--radius-sm);
+    margin-top: 1rem;
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.timeline-event-item:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    transform: translateX(4px);
+}
+
+.timeline-event-date {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+}
+
+.timeline-event-body h4 {
+    font-size: 1rem;
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-event-location {
+    font-size: 0.8rem;
+    color: var(--accent-gold);
+    margin-bottom: 0.4rem;
+}
+
+.timeline-event-desc {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+}
+
+/* Sección Contratación para Eventos · Contrataciones */
+.booking-panel-card {
+    max-width: 960px;
+    margin: 0 auto;
+    background: rgba(18, 20, 28, 0.76);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    padding: 3rem 2.5rem;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    position: relative;
+    overflow: hidden;
+}
+
+.booking-panel-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-blue), transparent);
+}
+
+.booking-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.booking-subtag {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+}
+
+.booking-panel-header h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+    color: #ffffff;
+}
+
+.booking-panel-desc {
+    font-size: 0.96rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 760px;
+}
+
+.booking-placeholder-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2.25rem;
+}
+
+.booking-slot-card {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px dashed rgba(212, 175, 55, 0.28);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.booking-slot-card:hover {
+    border-color: rgba(212, 175, 55, 0.55);
+    transform: translateY(-2px);
+}
+
+.booking-slot-number {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    margin-bottom: 0.65rem;
+}
+
+.booking-slot-card h4 {
+    font-size: 0.98rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+.booking-slot-card p {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.booking-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
    SECCIÓN DE CONTACTO
    ========================================================================== */
 .contact-section {
@@ -2070,27 +2575,92 @@ button {
 
 /* ==========================================================================
    RESPONSIVE DESIGN (MEDIA QUERIES)
-   ========================================================================== */
-@media (max-width: 1024px) {
-    .hero-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 3rem;
-    }
-
-    .hero-tagline-wrapper {
-        justify-content: center;
-    }
-
-    .hero-description {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-/* ==========================================================================
-   RESPONSIVE DESIGN (MEDIA QUERIES)
    Optimizado para pantallas móviles, tablets y pantallas compactas
    ========================================================================== */
+
+@media (max-width: 1400px) {
+    .brand-signature {
+        font-size: 1.75rem;
+    }
+
+    .nav-links {
+        gap: 0.85rem;
+    }
+
+    .nav-link {
+        font-size: 0.7rem;
+        letter-spacing: 0.04em;
+    }
+
+    .nav-socials {
+        gap: 0.55rem;
+    }
+
+    .nav-social-btn {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+@media (max-width: 1240px) {
+    /* Activar menú desplegable antes de que los 7 enlaces se amontonen */
+    .nav-container {
+        padding: 0.7rem 1.25rem;
+    }
+
+    .brand-signature {
+        font-size: 1.9rem;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 62px;
+        left: 0;
+        width: 100%;
+        max-height: calc(100vh - 62px);
+        overflow-y: auto;
+        background: rgba(7, 7, 9, 0.98);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        flex-direction: column;
+        padding: 1.75rem 1.5rem 2.5rem;
+        gap: 1rem;
+        border-bottom: 1px solid var(--border-subtle);
+        transform: translateY(-150%);
+        transition: transform var(--transition-smooth);
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        transform: translateY(0);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85);
+    }
+
+    .nav-link {
+        font-size: 0.92rem;
+        letter-spacing: 0.08em;
+        padding: 0.55rem 0;
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .menu-toggle.active .hamburger-bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle.active .hamburger-bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active .hamburger-bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
 
 @media (max-width: 1024px) {
     .hero-container {
@@ -2141,6 +2711,11 @@ button {
     .services-chips {
         justify-content: center;
     }
+
+    .placeholder-slots-preview,
+    .booking-placeholder-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 768px) {
@@ -2158,51 +2733,53 @@ button {
     }
 
     .nav-links {
-        position: fixed;
         top: 56px;
-        left: 0;
-        width: 100%;
         max-height: calc(100vh - 56px);
-        overflow-y: auto;
-        background: rgba(7, 7, 9, 0.98);
-        backdrop-filter: blur(24px);
-        -webkit-backdrop-filter: blur(24px);
+    }
+
+    .placeholder-showcase-card,
+    .events-history-container,
+    .booking-panel-card {
+        padding: 2rem 1.25rem;
+        border-radius: var(--radius-md);
+    }
+
+    .timeline-empty-state {
         flex-direction: column;
-        padding: 2rem 1.5rem 3rem;
-        gap: 1.25rem;
-        border-bottom: 1px solid var(--border-subtle);
-        transform: translateY(-150%);
-        transition: transform var(--transition-smooth);
-        z-index: 999;
-    }
-
-    .nav-links.active {
-        transform: translateY(0);
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85);
-    }
-
-    .nav-link {
-        font-size: 0.95rem;
-        padding: 0.5rem 0;
-        width: 100%;
         text-align: center;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        gap: 1.25rem;
+        padding: 1.5rem 1rem;
     }
 
-    .menu-toggle {
-        display: flex;
+    .timeline-line-preview {
+        flex-direction: row;
+        height: auto;
+        width: 110px;
+        padding: 0 4px;
     }
 
-    .menu-toggle.active .hamburger-bar:nth-child(1) {
-        transform: translateY(8px) rotate(45deg);
+    .timeline-line-preview::before {
+        top: 50%;
+        bottom: auto;
+        left: 8px;
+        right: 8px;
+        transform: translateY(-50%);
+        width: auto;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent-blue), rgba(56, 189, 248, 0.15));
     }
 
-    .menu-toggle.active .hamburger-bar:nth-child(2) {
-        opacity: 0;
+    .timeline-event-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
     }
 
-    .menu-toggle.active .hamburger-bar:nth-child(3) {
-        transform: translateY(-8px) rotate(-45deg);
+    .booking-panel-actions {
+        flex-direction: column;
+    }
+
+    .booking-panel-actions .btn {
+        width: 100%;
     }
 
     /* Hero en móviles */

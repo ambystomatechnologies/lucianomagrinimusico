@@ -23,7 +23,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
 
     <!-- Estilos -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body class="theme-dark">
 
@@ -36,11 +36,12 @@
 
             <nav class="nav-links" id="nav-links" aria-label="Menú principal">
                 <a href="#inicio" class="nav-link active">Inicio</a>
-                <a href="#sobre-mi" class="nav-link">Sobre Mí</a>
                 <a href="#musica-para-ver" class="nav-link">Música Para Ver</a>
-                <a href="#galeria-eventos" class="nav-link">Mis Carretes</a>
+                <a href="#diez-cuerdas-duo" class="nav-link">Diez Cuerdas Dúo</a>
+                <a href="#sunset" class="nav-link">Sunset</a>
                 <a href="#videos" class="nav-link">Mis Videos</a>
-                <a href="#rider-tecnico" class="nav-link">Rider Técnico</a>
+                <a href="#eventos" class="nav-link">Eventos</a>
+                <a href="#contratacion-eventos" class="nav-link">Contratación para Eventos</a>
             </nav>
 
             <div class="nav-actions">
@@ -74,220 +75,370 @@
     </header>
 
     <main>
-        <!-- SECCIÓN HERO CINEMATOGRÁFICA -->
-        <section class="hero-section" id="inicio">
-            <div class="hero-backdrop"></div>
-            <div class="hero-spotlight"></div>
-            
-            <div class="hero-container">
-                <div class="hero-content">
-                    <div class="hero-tagline-wrapper">
-                        <span class="hero-tagline-line"></span>
-                        <span class="hero-tagline">PORTAFOLIO ARTÍSTICO PERSONAL</span>
+        <!-- SECCIÓN INICIO (PORTADA + SOBRE MÍ) -->
+        <section class="inicio-group" id="inicio" data-nav-section>
+            <!-- PORTADA HERO CINEMATOGRÁFICA -->
+            <div class="hero-section">
+                <div class="hero-backdrop"></div>
+                <div class="hero-spotlight"></div>
+                
+                <div class="hero-container">
+                    <div class="hero-content">
+                        <div class="hero-tagline-wrapper">
+                            <span class="hero-tagline-line"></span>
+                            <span class="hero-tagline">PORTAFOLIO ARTÍSTICO PERSONAL</span>
+                        </div>
+
+                        <h1 class="hero-title">
+                            <span class="hero-name">Luciano Magrini</span>
+                        </h1>
+
+                        <p class="hero-roles">MÚSICO &nbsp;|&nbsp; VIOLINISTA &nbsp;|&nbsp; PIANISTA &nbsp;|&nbsp; PRODUCTOR</p>
+
+                        <p class="hero-description">
+                            Bienvenido a mi espacio. Te invito a descubrir mi propuesta musical: espectáculos audiovisuales en vivo, recitales inmersivos y ambientaciones exclusivas. Interpreto desde grandes clásicos y tango hasta bandas sonoras de películas y rock sinfónico.
+                        </p>
+
+                        <div class="hero-cta-group">
+                            <a href="#galeria-eventos" class="btn btn-primary">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <polyline points="21 15 16 10 5 21"/>
+                                </svg>
+                                Ver Conciertos & Carretes
+                            </a>
+                            <a href="#videos" class="btn btn-secondary">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                                Vídeos de interpretaciones
+                            </a>
+                            <a href="https://drive.google.com/file/d/1LRAzSAC9mg1uXuJQf6NQ5GhVOJ_2EDbR/view?fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaeZ0qnfT9GGR0QkGbQg33DpUZEu-ltxZ2G6lzUxnvQnTMyiNLohTsEMQyyK6Q_aem_6JwzoP2cWY-E6n99s7QG5A" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Descargar Dossier en PDF
+                            </a>
+                        </div>
+
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">+500</span>
+                                <span class="stat-label">Espectadores en vivo</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-number">12+</span>
+                                <span class="stat-label">Giras y Locaciones</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <span class="stat-number">100%</span>
+                                <span class="stat-label">Equipamiento Propio</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <h1 class="hero-title">
-                        <span class="hero-name">Luciano Magrini</span>
-                    </h1>
-
-                    <p class="hero-roles">MÚSICO &nbsp;|&nbsp; VIOLINISTA &nbsp;|&nbsp; PIANISTA &nbsp;|&nbsp; PRODUCTOR</p>
-
-                    <p class="hero-description">
-                        Bienvenido a mi espacio. Te invito a descubrir mi propuesta musical: espectáculos audiovisuales en vivo, recitales inmersivos y ambientaciones exclusivas. Interpreto desde grandes clásicos y tango hasta bandas sonoras de películas y rock sinfónico.
-                    </p>
-
-                    <div class="hero-cta-group">
-                        <a href="#galeria-eventos" class="btn btn-primary">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                                <circle cx="8.5" cy="8.5" r="1.5"/>
-                                <polyline points="21 15 16 10 5 21"/>
-                            </svg>
-                            Ver Conciertos & Carretes
-                        </a>
-                        <a href="#videos" class="btn btn-secondary">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                                <polygon points="5 3 19 12 5 21 5 3"/>
-                            </svg>
-                            Vídeos de interpretaciones
-                        </a>
-                        <a href="https://drive.google.com/file/d/1LRAzSAC9mg1uXuJQf6NQ5GhVOJ_2EDbR/view?fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaeZ0qnfT9GGR0QkGbQg33DpUZEu-ltxZ2G6lzUxnvQnTMyiNLohTsEMQyyK6Q_aem_6JwzoP2cWY-E6n99s7QG5A" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                <polyline points="7 10 12 15 17 10"/>
-                                <line x1="12" y1="15" x2="12" y2="3"/>
-                            </svg>
-                            Descargar Dossier en PDF
-                        </a>
-                    </div>
-
-                    <div class="hero-stats">
-                        <div class="stat-item">
-                            <span class="stat-number">+500</span>
-                            <span class="stat-label">Espectadores en vivo</span>
-                        </div>
-                        <div class="stat-divider"></div>
-                        <div class="stat-item">
-                            <span class="stat-number">12+</span>
-                            <span class="stat-label">Giras y Locaciones</span>
-                        </div>
-                        <div class="stat-divider"></div>
-                        <div class="stat-item">
-                            <span class="stat-number">100%</span>
-                            <span class="stat-label">Equipamiento Propio</span>
+                    <div class="hero-visual">
+                        <div class="hero-frame">
+                            <img src="assets/luciano_hero.jpg" alt="Luciano Magrini interpretando con el violín" class="hero-img" loading="eager">
+                            <div class="hero-frame-glow"></div>
+                            <div class="hero-signature-overlay">
+                                <span>Música Para Ver</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="hero-visual">
-                    <div class="hero-frame">
-                        <img src="assets/luciano_hero.jpg" alt="Luciano Magrini interpretando con el violín" class="hero-img" loading="eager">
-                        <div class="hero-frame-glow"></div>
-                        <div class="hero-signature-overlay">
-                            <span>Música Para Ver</span>
+                <a href="#sobre-mi" class="hero-scroll-indicator" aria-label="Desplazarse hacia abajo">
+                    <span class="scroll-mouse"></span>
+                    <span class="scroll-text">Conóceme</span>
+                </a>
+            </div>
+
+
+            <!-- CONTENIDO SOBRE MÍ (INTEGRADO EN INICIO) -->
+            <div class="section about-section" id="sobre-mi">
+                <div class="container">
+                    <div class="about-grid">
+                        <div class="about-image-col">
+                            <div class="about-card-frame">
+                                <img src="assets/luciano_portrait.jpg" alt="Retrato de Luciano Magrini" class="about-img">
+                                <div class="about-card-badge">
+                                    <span class="badge-title">MI TRAYECTORIA</span>
+                                    <span class="badge-subtitle">Patagonia & Argentina</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="about-text-col">
+                            <div class="section-header align-left">
+                                <span class="section-tag">BIOGRAFÍA Y VERSATILIDAD</span>
+                                <h2 class="section-title">Sobre Mí</h2>
+                                <p class="section-subtitle">MÚSICO &nbsp;|&nbsp; VIOLINISTA &nbsp;|&nbsp; PIANISTA &nbsp;|&nbsp; PRODUCTOR</p>
+                            </div>
+
+                            <div class="about-body">
+                                <p class="lead-text">
+                                    Cuento con una amplia trayectoria en el mundo cultural, buscando siempre que cada nota despierte emociones genuinas y cree un momento inolvidable para el público.
+                                </p>
+                                <p>
+                                    A lo largo de mi carrera he profundizado en una gran variedad de estilos: <strong>música clásica, bandas sonoras de películas, música internacional, tango, pop, rock y jazz</strong>, adaptando mi repertorio a la sensibilidad y acústica de cada lugar.
+                                </p>
+                                <p>
+                                    Cubro todo tipo de eventos con shows en vivo y ambientaciones de alta gama:
+                                </p>
+
+                                <div class="services-chips">
+                                    <span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Convenciones y Congresos</span>
+                                    <span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Fiestas y Casamientos</span>
+                                    <span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Lobbies de Hoteles 5 Estrellas</span>
+                                    <span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Restaurantes y Pubs</span>
+                                    <span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Turismo de Alta Gama</span>
+                                    <span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Teatros y Centros Culturales</span>
+                                </div>
+
+                                <div class="about-quote">
+                                    <blockquote>
+                                        "Para mí, la música no solo se escucha: se contempla y se siente en cada fibra."
+                                    </blockquote>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECCIÓN MÚSICA PARA VER (MPV + CARRETES + RIDER TÉCNICO) -->
+        <section class="mpv-group" id="musica-para-ver" data-nav-section>
+            <div class="section mpv-section">
+                <div class="mpv-ambient-light"></div>
+                <div class="container">
+                    <div class="section-header center">
+                        <span class="section-tag">PROPUESTA ARTÍSTICA PRINCIPAL</span>
+                        <h2 class="section-title text-gradient">Música Para Ver (MPV)</h2>
+                        <p class="section-subtitle">ESPECTÁCULO AUDIOVISUAL CON MÚSICA EN VIVO</p>
+                        <div class="mpv-subnav" aria-label="Accesos internos de Música Para Ver">
+                            <a href="#musica-para-ver" class="mpv-subnav-pill">El Espectáculo</a>
+                            <a href="#galeria-eventos" class="mpv-subnav-pill">Carretes de Presentaciones</a>
+                            <a href="#rider-tecnico" class="mpv-subnav-pill">Rider Técnico</a>
+                        </div>
+                    </div>
+
+                    <div class="mpv-showcase-grid">
+                        <div class="mpv-card-main">
+                            <div class="mpv-logo-header">
+                                <img src="assets/mpv_logo.png" alt="Logotipo MPV Música Para Ver" class="mpv-logo-img">
+                            </div>
+
+                            <div class="mpv-content-body">
+                                <h3>Una Obra de Arte Colectiva</h3>
+                                <p>
+                                    Convoqué a <strong>video realizadores, músicos, fotógrafos y artistas plásticos</strong> para crear juntos una experiencia artística integral, donde increíbles paisajes y escenas de gran fuerza visual dialogan en tiempo real con las cuerdas de mi violín.
+                                </p>
+                                <p>
+                                    Durante el show interpreto mis propias composiciones, acompañadas de versiones de grandes maestros como <strong>Bach, Chopin, Ennio Morricone, Astor Piazzolla y Pink Floyd</strong>.
+                                </p>
+
+                                <div class="mpv-specs-pills">
+                                    <div class="spec-pill">
+                                        <span class="spec-icon">⏱️</span>
+                                        <div class="spec-meta">
+                                            <span class="spec-label">DURACIÓN</span>
+                                            <span class="spec-val">1hs 15'</span>
+                                        </div>
+                                    </div>
+                                    <div class="spec-pill">
+                                        <span class="spec-icon">👥</span>
+                                        <div class="spec-meta">
+                                            <span class="spec-label">PÚBLICO</span>
+                                            <span class="spec-val">Apto para todo público</span>
+                                        </div>
+                                    </div>
+                                    <div class="spec-pill">
+                                        <span class="spec-icon">✨</span>
+                                        <div class="spec-meta">
+                                            <span class="spec-label">AUDIENCIA</span>
+                                            <span class="spec-val">+500 Espectadores</span>
+                                        </div>
+                                    </div>
+                                    <div class="spec-pill">
+                                        <span class="spec-icon">🚚</span>
+                                        <div class="spec-meta">
+                                            <span class="spec-label">LOGÍSTICA</span>
+                                            <span class="spec-val">Cuento con equipo propio</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mpv-actions">
+                                    <button class="btn btn-primary" onclick="openTrailerModal()">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                            <polygon points="5 3 19 12 5 21 5 3"/>
+                                        </svg>
+                                        Trailer oficial del espectáculo
+                                    </button>
+                                    <a href="#rider-tecnico" class="btn btn-outline">
+                                        Consultar Rider Técnico
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mpv-card-stage">
+                            <div class="stage-frame">
+                                <img src="assets/luciano_stage.jpg" alt="Luciano Magrini en escena con luz cenital azul" class="stage-img">
+                                <div class="stage-caption">
+                                    <span class="stage-tag">EN ESCENA</span>
+                                    <h4>Puesta Integral</h4>
+                                    <p>Toco en vivo hacia un costado de la pantalla sincronizado con la banda sonora de cada proyección, logrando un auténtico efecto de cine con violín en directo.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <a href="#sobre-mi" class="hero-scroll-indicator" aria-label="Desplazarse hacia abajo">
-                <span class="scroll-mouse"></span>
-                <span class="scroll-text">Conóceme</span>
-            </a>
-        </section>
-
-
-        <!-- SECCIÓN SOBRE MÍ -->
-        <section class="section about-section" id="sobre-mi">
-            <div class="container">
-                <div class="about-grid">
-                    <div class="about-image-col">
-                        <div class="about-card-frame">
-                            <img src="assets/luciano_portrait.jpg" alt="Retrato de Luciano Magrini" class="about-img">
-                            <div class="about-card-badge">
-                                <span class="badge-title">MI TRAYECTORIA</span>
-                                <span class="badge-subtitle">Patagonia & Argentina</span>
-                            </div>
-                        </div>
+            <!-- SUBSECCIÓN CARRETES DE FOTOS TIPO INSTAGRAM (DENTRO DE MÚSICA PARA VER) -->
+            <div class="section gallery-section mpv-subsection" id="galeria-eventos">
+                <div class="container">
+                    <div class="section-header center">
+                        <span class="section-tag">MÚSICA PARA VER · REGISTRO EN VIVO DE CONCIERTOS Y EVENTOS</span>
+                        <h2 class="section-title">Carretes de Presentaciones</h2>
+                        <p class="section-subtitle">Cada carrete muestra una locación donde he compartido mi música. Desliza las fotos de cada post para revivir los momentos.</p>
                     </div>
 
-                    <div class="about-text-col">
-                        <div class="section-header align-left">
-                            <span class="section-tag">BIOGRAFÍA Y VERSATILIDAD</span>
-                            <h2 class="section-title">Sobre Mí</h2>
-                            <p class="section-subtitle">MÚSICO &nbsp;|&nbsp; VIOLINISTA &nbsp;|&nbsp; PIANISTA &nbsp;|&nbsp; PRODUCTOR</p>
-                        </div>
+                    <!-- FILTROS POR CATEGORÍA -->
+                    <div class="gallery-filters" id="gallery-filters">
+                        <button class="filter-btn active" data-filter="all">Todos los eventos (12)</button>
+                        <button class="filter-btn" data-filter="centros_culturales">Teatros y Centros Culturales</button>
+                        <button class="filter-btn" data-filter="festivales">Festivales y Ferias</button>
+                        <button class="filter-btn" data-filter="privados">Eventos Privados</button>
+                        <button class="filter-btn" data-filter="especial">Especiales</button>
+                    </div>
 
-                        <div class="about-body">
-                            <p class="lead-text">
-                                Cuento con una amplia trayectoria en el mundo cultural, buscando siempre que cada nota despierte emociones genuinas y cree un momento inolvidable para el público.
-                            </p>
-                            <p>
-                                A lo largo de mi carrera he profundizado en una gran variedad de estilos: <strong>música clásica, bandas sonoras de películas, música internacional, tango, pop, rock y jazz</strong>, adaptando mi repertorio a la sensibilidad y acústica de cada lugar.
-                            </p>
-                            <p>
-                                Cubro todo tipo de eventos con shows en vivo y ambientaciones de alta gama:
-                            </p>
-
-                            <div class="services-chips">
-                                <span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Convenciones y Congresos</span>
-                                <span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Fiestas y Casamientos</span>
-                                <span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Lobbies de Hoteles 5 Estrellas</span>
-                                <span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Restaurantes y Pubs</span>
-                                <span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Turismo de Alta Gama</span>
-                                <span class="chip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Teatros y Centros Culturales</span>
-                            </div>
-
-                            <div class="about-quote">
-                                <blockquote>
-                                    "Para mí, la música no solo se escucha: se contempla y se siente en cada fibra."
-                                </blockquote>
-                            </div>
-                        </div>
+                    <!-- GRID DE CARRETES DE INSTAGRAM -->
+                    <div class="instagram-feed-grid" id="instagram-feed-grid">
+                        <!-- Se renderiza dinámicamente desde data.js con portadas primero -->
                     </div>
                 </div>
             </div>
-        </section>
 
+            <!-- SUBSECCIÓN RIDER TÉCNICO (DENTRO DE MÚSICA PARA VER) -->
+            <div class="section rider-section mpv-subsection" id="rider-tecnico">
+                <div class="container">
+                    <div class="section-header center">
+                        <span class="section-tag">MÚSICA PARA VER · INFORMACIÓN TÉCNICA PARA PRODUCTORES Y SALAS</span>
+                        <h2 class="section-title">Rider Técnico</h2>
+                        <p class="section-subtitle">El espectáculo es adaptable a salas de teatro, centros culturales, auditorios y eventos de cualquier formato.</p>
+                    </div>
 
-        <!-- SECCIÓN MÚSICA PARA VER (MPV) -->
-        <section class="section mpv-section" id="musica-para-ver">
-            <div class="mpv-ambient-light"></div>
-            <div class="container">
-                <div class="section-header center">
-                    <span class="section-tag">PROPUESTA ARTÍSTICA PRINCIPAL</span>
-                    <h2 class="section-title text-gradient">Música Para Ver (MPV)</h2>
-                    <p class="section-subtitle">ESPECTÁCULO AUDIOVISUAL CON MÚSICA EN VIVO</p>
-                </div>
-
-                <div class="mpv-showcase-grid">
-                    <div class="mpv-card-main">
-                        <div class="mpv-logo-header">
-                            <img src="assets/mpv_logo.png" alt="Logotipo MPV Música Para Ver" class="mpv-logo-img">
-                        </div>
-
-                        <div class="mpv-content-body">
-                            <h3>Una Obra de Arte Colectiva</h3>
-                            <p>
-                                Convoqué a <strong>video realizadores, músicos, fotógrafos y artistas plásticos</strong> para crear juntos una experiencia artística integral, donde increíbles paisajes y escenas de gran fuerza visual dialogan en tiempo real con las cuerdas de mi violín.
-                            </p>
-                            <p>
-                                Durante el show interpreto mis propias composiciones, acompañadas de versiones de grandes maestros como <strong>Bach, Chopin, Ennio Morricone, Astor Piazzolla y Pink Floyd</strong>.
-                            </p>
-
-                            <div class="mpv-specs-pills">
-                                <div class="spec-pill">
-                                    <span class="spec-icon">⏱️</span>
-                                    <div class="spec-meta">
-                                        <span class="spec-label">DURACIÓN</span>
-                                        <span class="spec-val">1hs 15'</span>
-                                    </div>
-                                </div>
-                                <div class="spec-pill">
-                                    <span class="spec-icon">👥</span>
-                                    <div class="spec-meta">
-                                        <span class="spec-label">PÚBLICO</span>
-                                        <span class="spec-val">Apto para todo público</span>
-                                    </div>
-                                </div>
-                                <div class="spec-pill">
-                                    <span class="spec-icon">✨</span>
-                                    <div class="spec-meta">
-                                        <span class="spec-label">AUDIENCIA</span>
-                                        <span class="spec-val">+500 Espectadores</span>
-                                    </div>
-                                </div>
-                                <div class="spec-pill">
-                                    <span class="spec-icon">🚚</span>
-                                    <div class="spec-meta">
-                                        <span class="spec-label">LOGÍSTICA</span>
-                                        <span class="spec-val">Cuento con equipo propio</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="mpv-actions">
-                                <button class="btn btn-primary" onclick="openTrailerModal()">
-                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    <div class="rider-grid">
+                        <div class="rider-diagram-col">
+                            <div class="rider-frame">
+                                <img src="assets/dossier_page_7.png" alt="Esquema del Rider Técnico Luciano Magrini" class="rider-schema-img" onclick="openImageLightbox('assets/dossier_page_7.png', 'Esquema Rider Técnico - Luciano Magrini')">
+                                <div class="rider-frame-hint">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"/>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                        <line x1="11" y1="8" x2="11" y2="14"/>
+                                        <line x1="8" y1="11" x2="14" y2="11"/>
                                     </svg>
-                                    Trailer oficial del espectáculo
-                                </button>
-                                <a href="#rider-tecnico" class="btn btn-outline">
-                                    Consultar Rider Técnico
+                                    Toca para ampliar el plano escénico
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rider-info-col">
+                            <div class="rider-spec-block">
+                                <div class="spec-block-header">
+                                    <span class="spec-icon-box">⚡</span>
+                                    <h4>Ubicación en el escenario</h4>
+                                </div>
+                                <p>Me ubico hacia un costado de la pantalla (indistinto izquierda o derecha). Solo requiero una conexión a <strong>220V</strong> para conectar la computadora, desde donde disparo y controlo las imágenes y pistas en sincronía.</p>
+                            </div>
+
+                            <div class="rider-spec-block">
+                                <div class="spec-block-header">
+                                    <span class="spec-icon-box">📽️</span>
+                                    <h4>Proyección y Pantalla</h4>
+                                </div>
+                                <p>Pantalla lo más amplia posible acorde a la sala para lograr el <strong>efecto cinematográfico</strong>. Proyector adecuado a la distancia de tiro del espacio.</p>
+                            </div>
+
+                            <div class="rider-spec-block">
+                                <div class="spec-block-header">
+                                    <span class="spec-icon-box">🔊</span>
+                                    <h4>Sonido y Amplificación</h4>
+                                </div>
+                                <p>Toco el violín sobre la banda sonora. Ya entrego una <strong>señal ecualizada y terminada</strong> con la mezcla de la pista y el violín. Solo resta amplificar hacia el <strong>PA principal</strong> y mi <strong>monitor de retorno</strong>.</p>
+                            </div>
+
+                            <div class="rider-spec-block">
+                                <div class="spec-block-header">
+                                    <span class="spec-icon-box">💡</span>
+                                    <h4>Iluminación y Efectos</h4>
+                                </div>
+                                <p><strong>Luz cenital azul</strong> dirigida durante la ejecución. 2 atriles y máquina de humo para generar los haces de luz teatrales.</p>
+                            </div>
+
+                            <div class="rider-card-footer">
+                                <div class="artist-contact-pill">
+                                    <span>ARTISTA: <strong>Luciano Magrini</strong></span>
+                                    <span>TEL / WHATSAPP: <strong>+54 9 2944609849</strong></span>
+                                </div>
+                                <a href="https://drive.google.com/file/d/1LRAzSAC9mg1uXuJQf6NQ5GhVOJ_2EDbR/view?fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaeZ0qnfT9GGR0QkGbQg33DpUZEu-ltxZ2G6lzUxnvQnTMyiNLohTsEMQyyK6Q_aem_6JwzoP2cWY-E6n99s7QG5A" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                                    Descargar Dossier en PDF
                                 </a>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
 
-                    <div class="mpv-card-stage">
-                        <div class="stage-frame">
-                            <img src="assets/luciano_stage.jpg" alt="Luciano Magrini en escena con luz cenital azul" class="stage-img">
-                            <div class="stage-caption">
-                                <span class="stage-tag">EN ESCENA</span>
-                                <h4>Puesta Integral</h4>
-                                <p>Toco en vivo hacia un costado de la pantalla sincronizado con la banda sonora de cada proyección, logrando un auténtico efecto de cine con violín en directo.</p>
-                            </div>
+
+        <!-- SECCIÓN DIEZ CUERDAS DÚO -->
+        <section class="section duo-section" id="diez-cuerdas-duo" data-nav-section>
+            <div class="section-ambient-glow duo-glow"></div>
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-tag">PROYECTO MUSICAL</span>
+                    <h2 class="section-title text-gradient">Diez Cuerdas Dúo</h2>
+                    <p class="section-subtitle">ESPACIO RESERVADO PARA EL CONTENIDO DE DIEZ CUERDAS DÚO</p>
+                </div>
+
+                <!-- Contenido editable: reemplaza este bloque cuando quieras agregar texto, fotos o videos de Diez Cuerdas Dúo -->
+                <div class="placeholder-showcase-card duo-card">
+                    <div class="placeholder-icon-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <path d="M9 18V5l12-2v13"/>
+                            <circle cx="6" cy="18" r="3"/>
+                            <circle cx="18" cy="16" r="3"/>
+                        </svg>
+                    </div>
+                    <span class="placeholder-status-pill">Contenido próximamente</span>
+                    <h3 class="placeholder-title">Sección preparada para Diez Cuerdas Dúo</h3>
+                    <p class="placeholder-text">
+                        Próximamente encontrarás aquí la presentación artística, repertorio, fotografías y material audiovisual de <strong>Diez Cuerdas Dúo</strong>.
+                    </p>
+                    <div class="placeholder-slots-preview">
+                        <div class="placeholder-slot">
+                            <span class="slot-dot"></span>
+                            <span>Propuesta &amp; Biografía del Dúo</span>
+                        </div>
+                        <div class="placeholder-slot">
+                            <span class="slot-dot"></span>
+                            <span>Galería de Fotos &amp; Conciertos</span>
+                        </div>
+                        <div class="placeholder-slot">
+                            <span class="slot-dot"></span>
+                            <span>Repertorio &amp; Material Audiovisual</span>
                         </div>
                     </div>
                 </div>
@@ -295,34 +446,56 @@
         </section>
 
 
-        <!-- SECCIÓN CARRETES DE FOTOS TIPO INSTAGRAM -->
-        <section class="section gallery-section" id="galeria-eventos">
+        <!-- SECCIÓN SUNSET -->
+        <section class="section sunset-section" id="sunset" data-nav-section>
+            <div class="section-ambient-glow sunset-glow"></div>
             <div class="container">
                 <div class="section-header center">
-                    <span class="section-tag">REGISTRO EN VIVO DE CONCIERTOS Y EVENTOS</span>
-                    <h2 class="section-title">Mis Carretes de Presentaciones</h2>
-                    <p class="section-subtitle">Cada carrete muestra una locación donde he compartido mi música. Desliza las fotos de cada post para revivir los momentos.</p>
+                    <span class="section-tag">EXPERIENCIA AL ATARDECER</span>
+                    <h2 class="section-title sunset-title-gradient">Sunset</h2>
+                    <p class="section-subtitle">ESPACIO RESERVADO PARA EL CONTENIDO DE SUNSET</p>
                 </div>
 
-                <!-- FILTROS POR CATEGORÍA -->
-                <div class="gallery-filters" id="gallery-filters">
-                    <button class="filter-btn active" data-filter="all">Todos los eventos (12)</button>
-                    <button class="filter-btn" data-filter="centros_culturales">Teatros y Centros Culturales</button>
-                    <button class="filter-btn" data-filter="festivales">Festivales y Ferias</button>
-                    <button class="filter-btn" data-filter="privados">Eventos Privados</button>
-                    <button class="filter-btn" data-filter="especial">Especiales</button>
-                </div>
-
-                <!-- GRID DE CARRETES DE INSTAGRAM -->
-                <div class="instagram-feed-grid" id="instagram-feed-grid">
-                    <!-- Se renderiza dinámicamente desde data.js con portadas primero -->
+                <!-- Contenido editable: reemplaza este bloque cuando quieras agregar texto, fotos o videos de Sunset -->
+                <div class="placeholder-showcase-card sunset-card">
+                    <div class="placeholder-icon-badge sunset-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <path d="M17 18a5 5 0 0 0-10 0"/>
+                            <line x1="12" y1="9" x2="12" y2="2"/>
+                            <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/>
+                            <line x1="1" y1="18" x2="3" y2="18"/>
+                            <line x1="21" y1="18" x2="23" y2="18"/>
+                            <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/>
+                            <line x1="23" y1="22" x2="1" y2="22"/>
+                            <polyline points="16 5 12 9 8 5"/>
+                        </svg>
+                    </div>
+                    <span class="placeholder-status-pill sunset-pill">Contenido próximamente</span>
+                    <h3 class="placeholder-title">Sección preparada para Sunset</h3>
+                    <p class="placeholder-text">
+                        Próximamente compartiremos aquí toda la información, propuesta musical, fotografías y locaciones de <strong>Sunset</strong>.
+                    </p>
+                    <div class="placeholder-slots-preview">
+                        <div class="placeholder-slot">
+                            <span class="slot-dot sunset-dot"></span>
+                            <span>Concepto &amp; Ambientación Sunset</span>
+                        </div>
+                        <div class="placeholder-slot">
+                            <span class="slot-dot sunset-dot"></span>
+                            <span>Registro Fotográfico &amp; Videos</span>
+                        </div>
+                        <div class="placeholder-slot">
+                            <span class="slot-dot sunset-dot"></span>
+                            <span>Locaciones &amp; Fechas</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
 
         <!-- SECCIÓN VIDEOS DE YOUTUBE -->
-        <section class="section videos-section" id="videos">
+        <section class="section videos-section" id="videos" data-nav-section>
             <div class="container">
                 <div class="section-header center">
                     <span class="section-tag">MATERIAL AUDIOVISUAL EN VIVO</span>
@@ -369,73 +542,116 @@
         </section>
 
 
-        <!-- SECCIÓN RIDER TÉCNICO -->
-        <section class="section rider-section" id="rider-tecnico">
+        <!-- SECCIÓN EVENTOS (HISTORIAL DE EVENTOS) -->
+        <section class="section events-history-section" id="eventos" data-nav-section>
             <div class="container">
                 <div class="section-header center">
-                    <span class="section-tag">INFORMACIÓN TÉCNICA PARA PRODUCTORES Y SALAS</span>
-                    <h2 class="section-title">Rider Técnico</h2>
-                    <p class="section-subtitle">El espectáculo es adaptable a salas de teatro, centros culturales, auditorios y eventos de cualquier formato.</p>
+                    <span class="section-tag">RECORRIDO Y PRESENTACIONES</span>
+                    <h2 class="section-title text-gradient">Eventos</h2>
+                    <p class="section-subtitle">HISTORIAL DE CONCIERTOS, CICLOS CULTURALES Y PRESENTACIONES EN VIVO</p>
                 </div>
 
-                <div class="rider-grid">
-                    <div class="rider-diagram-col">
-                        <div class="rider-frame">
-                            <img src="assets/dossier_page_7.png" alt="Esquema del Rider Técnico Luciano Magrini" class="rider-schema-img" onclick="openImageLightbox('assets/dossier_page_7.png', 'Esquema Rider Técnico - Luciano Magrini')">
-                            <div class="rider-frame-hint">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="11" cy="11" r="8"/>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                                    <line x1="11" y1="8" x2="11" y2="14"/>
-                                    <line x1="8" y1="11" x2="14" y2="11"/>
+                <!-- BLOQUE HISTORIAL DE EVENTOS (LISTO PARA AGREGAR CONTENIDO) -->
+                <div class="events-history-container" id="historial-eventos">
+                    <div class="events-history-header">
+                        <div class="events-history-heading">
+                            <span class="events-history-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
                                 </svg>
-                                Toca para ampliar el plano escénico
+                            </span>
+                            <div>
+                                <h3>Historial de Eventos</h3>
+                                <p>Registro cronológico de fechas, escenarios y presentaciones</p>
                             </div>
+                        </div>
+                        <span class="placeholder-status-pill">Contenido próximamente</span>
+                    </div>
+
+                    <div class="events-timeline-placeholder">
+                        <div class="timeline-empty-state">
+                            <div class="timeline-line-preview" aria-hidden="true">
+                                <span class="timeline-node"></span>
+                                <span class="timeline-node"></span>
+                                <span class="timeline-node"></span>
+                            </div>
+                            <div class="timeline-empty-content">
+                                <h4>Historial de eventos en preparación</h4>
+                                <p>
+                                    Próximamente agregaremos aquí el recorrido cronológico completo de presentaciones, conciertos, festivales y eventos realizados.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!--
+                        PLANTILLA PARA AGREGAR EVENTOS AL HISTORIAL:
+                        <article class="timeline-event-item">
+                            <span class="timeline-event-date">DD MMM AAAA</span>
+                            <div class="timeline-event-body">
+                                <h4>Título del Evento / Sala / Festival</h4>
+                                <p class="timeline-event-location">Ciudad, Provincia</p>
+                                <p class="timeline-event-desc">Breve descripción de la presentación.</p>
+                            </div>
+                        </article>
+                        -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECCIÓN CONTRATACIÓN PARA EVENTOS (CONTRATACIONES) -->
+        <section class="section booking-section" id="contratacion-eventos" data-nav-section>
+            <div class="section-ambient-glow booking-glow"></div>
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-tag">RESERVAS Y PROPUESTAS A MEDIDA</span>
+                    <h2 class="section-title text-gradient">Contratación para Eventos</h2>
+                    <p class="section-subtitle">SHOWS EN VIVO Y AMBIENTACIONES PARA EVENTOS PRIVADOS, CORPORATIVOS Y CULTURALES</p>
+                </div>
+
+                <!-- SUBBLOQUE CONTRATACIONES (LISTO PARA CONFIGURAR) -->
+                <div class="booking-panel-card" id="contrataciones">
+                    <div class="booking-panel-header">
+                        <div>
+                            <span class="booking-subtag">SECCIÓN EN CONFIGURACIÓN</span>
+                            <h3>Contrataciones</h3>
+                        </div>
+                        <span class="placeholder-status-pill gold-pill">Próximamente</span>
+                    </div>
+
+                    <p class="booking-panel-desc">
+                        Este espacio está preparado para configurar las modalidades de contratación, formatos de presentación y requisitos para eventos. Mientras tanto, puedes consultar disponibilidad y propuestas directamente por WhatsApp o ver todos los canales de contacto.
+                    </p>
+
+                    <div class="booking-placeholder-grid">
+                        <div class="booking-slot-card">
+                            <span class="booking-slot-number">01</span>
+                            <h4>Formatos Disponibles</h4>
+                            <p>Espacio listo para detallar shows solistas, dúo, espectáculos audiovisuales y ambientaciones.</p>
+                        </div>
+                        <div class="booking-slot-card">
+                            <span class="booking-slot-number">02</span>
+                            <h4>Tipo de Eventos</h4>
+                            <p>Casamientos, fiestas, convenciones, hoteles, turismo de alta gama y ciclos culturales.</p>
+                        </div>
+                        <div class="booking-slot-card">
+                            <span class="booking-slot-number">03</span>
+                            <h4>Solicitud &amp; Presupuestos</h4>
+                            <p>Espacio reservado para configurar formulario o guía de contratación personalizada.</p>
                         </div>
                     </div>
 
-                    <div class="rider-info-col">
-                        <div class="rider-spec-block">
-                            <div class="spec-block-header">
-                                <span class="spec-icon-box">⚡</span>
-                                <h4>Ubicación en el escenario</h4>
-                            </div>
-                            <p>Me ubico hacia un costado de la pantalla (indistinto izquierda o derecha). Solo requiero una conexión a <strong>220V</strong> para conectar la computadora, desde donde disparo y controlo las imágenes y pistas en sincronía.</p>
-                        </div>
-
-                        <div class="rider-spec-block">
-                            <div class="spec-block-header">
-                                <span class="spec-icon-box">📽️</span>
-                                <h4>Proyección y Pantalla</h4>
-                            </div>
-                            <p>Pantalla lo más amplia posible acorde a la sala para lograr el <strong>efecto cinematográfico</strong>. Proyector adecuado a la distancia de tiro del espacio.</p>
-                        </div>
-
-                        <div class="rider-spec-block">
-                            <div class="spec-block-header">
-                                <span class="spec-icon-box">🔊</span>
-                                <h4>Sonido y Amplificación</h4>
-                            </div>
-                            <p>Toco el violín sobre la banda sonora. Ya entrego una <strong>señal ecualizada y terminada</strong> con la mezcla de la pista y el violín. Solo resta amplificar hacia el <strong>PA principal</strong> y mi <strong>monitor de retorno</strong>.</p>
-                        </div>
-
-                        <div class="rider-spec-block">
-                            <div class="spec-block-header">
-                                <span class="spec-icon-box">💡</span>
-                                <h4>Iluminación y Efectos</h4>
-                            </div>
-                            <p><strong>Luz cenital azul</strong> dirigida durante la ejecución. 2 atriles y máquina de humo para generar los haces de luz teatrales.</p>
-                        </div>
-
-                        <div class="rider-card-footer">
-                            <div class="artist-contact-pill">
-                                <span>ARTISTA: <strong>Luciano Magrini</strong></span>
-                                <span>TEL / WHATSAPP: <strong>+54 9 2944609849</strong></span>
-                            </div>
-                            <a href="https://drive.google.com/file/d/1LRAzSAC9mg1uXuJQf6NQ5GhVOJ_2EDbR/view?fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaeZ0qnfT9GGR0QkGbQg33DpUZEu-ltxZ2G6lzUxnvQnTMyiNLohTsEMQyyK6Q_aem_6JwzoP2cWY-E6n99s7QG5A" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
-                                Descargar Dossier en PDF
-                            </a>
-                        </div>
+                    <div class="booking-panel-actions">
+                        <a href="https://wa.me/5492944609849?text=Hola%20Luciano,%20te%20escribo%20para%20consultar%20por%20contrataci%C3%B3n%20para%20un%20evento" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            Consultar por WhatsApp
+                        </a>
+                        <a href="#contacto" class="btn btn-outline">
+                            Ver canales de contacto
+                        </a>
                     </div>
                 </div>
             </div>
@@ -618,6 +834,6 @@
 
     <!-- SCRIPTS -->
     <script src="data.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=2"></script>
 </body>
 </html>
