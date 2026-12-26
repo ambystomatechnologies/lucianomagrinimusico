@@ -23,25 +23,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet">
 
     <!-- Estilos -->
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="theme-dark">
 
     <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
     <header class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="#inicio" class="nav-brand" aria-label="Inicio">
+            <a href="#inicio" class="nav-brand" data-tab-link="inicio" aria-label="Inicio">
                 <span class="brand-signature">Luciano Magrini</span>
             </a>
 
-            <nav class="nav-links" id="nav-links" aria-label="Menú principal">
-                <a href="#inicio" class="nav-link active">Inicio</a>
-                <a href="#musica-para-ver" class="nav-link">Música Para Ver</a>
-                <a href="#diez-cuerdas-duo" class="nav-link">Diez Cuerdas Dúo</a>
-                <a href="#sunset" class="nav-link">Sunset</a>
-                <a href="#videos" class="nav-link">Mis Videos</a>
-                <a href="#eventos" class="nav-link">Eventos</a>
-                <a href="#contratacion-eventos" class="nav-link">Contratación para Eventos</a>
+            <nav class="nav-links" id="nav-links" aria-label="Menú principal" role="tablist">
+                <a href="#inicio" class="nav-link active" data-tab="inicio" role="tab" aria-selected="true" aria-controls="inicio">Inicio</a>
+                <a href="#musica-para-ver" class="nav-link" data-tab="musica-para-ver" role="tab" aria-selected="false" aria-controls="musica-para-ver">Música Para Ver</a>
+                <a href="#eventos" class="nav-link" data-tab="eventos" role="tab" aria-selected="false" aria-controls="eventos">Eventos</a>
+                <a href="#sunset" class="nav-link" data-tab="sunset" role="tab" aria-selected="false" aria-controls="sunset">Sunset</a>
+                <a href="#diez-cuerdas-duo" class="nav-link" data-tab="diez-cuerdas-duo" role="tab" aria-selected="false" aria-controls="diez-cuerdas-duo">Diez Cuerdas Dúo</a>
+                <a href="#temas" class="nav-link" data-tab="temas" role="tab" aria-selected="false" aria-controls="temas">Temas</a>
+                <a href="#contrataciones" class="nav-link" data-tab="contrataciones" role="tab" aria-selected="false" aria-controls="contrataciones">Contrataciones</a>
             </nav>
 
             <div class="nav-actions">
@@ -75,8 +75,8 @@
     </header>
 
     <main>
-        <!-- SECCIÓN INICIO (PORTADA + SOBRE MÍ) -->
-        <section class="inicio-group" id="inicio" data-nav-section>
+        <!-- PESTAÑA 1: INICIO (PORTADA + SOBRE MÍ) -->
+        <section class="inicio-group tab-panel tab-panel--active" id="inicio" data-tab-panel="inicio" role="tabpanel">
             <!-- PORTADA HERO CINEMATOGRÁFICA -->
             <div class="hero-section">
                 <div class="hero-backdrop"></div>
@@ -100,7 +100,7 @@
                         </p>
 
                         <div class="hero-cta-group">
-                            <a href="#galeria-eventos" class="btn btn-primary">
+                            <a href="#galeria-eventos" class="btn btn-primary" data-tab-link="musica-para-ver" data-scroll-target="galeria-eventos">
                                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                                     <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
                                     <circle cx="8.5" cy="8.5" r="1.5"/>
@@ -108,7 +108,7 @@
                                 </svg>
                                 Ver Conciertos & Carretes
                             </a>
-                            <a href="#videos" class="btn btn-secondary">
+                            <a href="#temas" class="btn btn-secondary" data-tab-link="temas">
                                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                                     <polygon points="5 3 19 12 5 21 5 3"/>
                                 </svg>
@@ -214,9 +214,10 @@
         </section>
 
 
-        <!-- SECCIÓN MÚSICA PARA VER (MPV + CARRETES + RIDER TÉCNICO) -->
-        <section class="mpv-group" id="musica-para-ver" data-nav-section>
-            <div class="section mpv-section">
+        <!-- PESTAÑA 2: MÚSICA PARA VER (TRAILER -> FOTOS INSTAGRAM -> VIDEOS MPV -> PROPUESTA -> RIDER TÉCNICO) -->
+        <section class="mpv-group tab-panel" id="musica-para-ver" data-tab-panel="musica-para-ver" role="tabpanel" hidden>
+            <!-- 1. TRAILER OFICIAL MÚSICA PARA VER (DE PRIMERO) -->
+            <div class="section mpv-section" id="mpv-trailer">
                 <div class="mpv-ambient-light"></div>
                 <div class="container">
                     <div class="section-header center">
@@ -224,10 +225,94 @@
                         <h2 class="section-title text-gradient">Música Para Ver (MPV)</h2>
                         <p class="section-subtitle">ESPECTÁCULO AUDIOVISUAL CON MÚSICA EN VIVO</p>
                         <div class="mpv-subnav" aria-label="Accesos internos de Música Para Ver">
-                            <a href="#musica-para-ver" class="mpv-subnav-pill">El Espectáculo</a>
-                            <a href="#galeria-eventos" class="mpv-subnav-pill">Carretes de Presentaciones</a>
+                            <a href="#mpv-trailer" class="mpv-subnav-pill">Trailer Oficial</a>
+                            <a href="#galeria-eventos" class="mpv-subnav-pill">Fotos y Carretes</a>
+                            <a href="#videos-mpv" class="mpv-subnav-pill">Videos MPV</a>
+                            <a href="#mpv-espectaculo" class="mpv-subnav-pill">El Espectáculo</a>
                             <a href="#rider-tecnico" class="mpv-subnav-pill">Rider Técnico</a>
                         </div>
+                    </div>
+
+                    <!-- VIDEO DESTACADO: TRAILER OFICIAL -->
+                    <div class="featured-video-card mpv-featured-trailer" id="featured-video-card">
+                        <div class="featured-video-player-container">
+                            <div class="video-facade" id="featured-facade" onclick="playFeaturedVideo('va-IkpnlCAE')">
+                                <img src="assets/trailer_cover.jpg" onerror="this.src='https://img.youtube.com/vi/va-IkpnlCAE/hqdefault.jpg'" alt="Trailer Oficial Música Para Ver" class="facade-thumbnail">
+                                <div class="facade-overlay"></div>
+                                <div class="play-button-pulse">
+                                    <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                                        <polygon points="5 3 19 12 5 21 5 3"/>
+                                    </svg>
+                                </div>
+                                <div class="facade-badge">TRAILER OFICIAL</div>
+                                <div class="facade-info">
+                                    <h3>Trailer Oficial: Música Para Ver (MPV)</h3>
+                                    <p>Haz clic para reproducir el espectáculo audiovisual</p>
+                                </div>
+                            </div>
+                            <div class="video-iframe-holder" id="featured-iframe-holder"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. FOTOS TIPO POST DE INSTAGRAM (CARRETES DE PRESENTACIONES) -->
+            <div class="section gallery-section mpv-subsection" id="galeria-eventos">
+                <div class="container">
+                    <div class="section-header center">
+                        <span class="section-tag">MÚSICA PARA VER · REGISTRO EN VIVO DE CONCIERTOS Y EVENTOS</span>
+                        <h2 class="section-title">Carretes de Presentaciones</h2>
+                        <p class="section-subtitle">Cada carrete muestra una locación donde he compartido mi música. Desliza las fotos de cada post o toca el encabezado para visitar mi Instagram oficial.</p>
+                    </div>
+
+                    <!-- FILTROS POR CATEGORÍA -->
+                    <div class="gallery-filters" id="gallery-filters">
+                        <button class="filter-btn active" data-filter="all">Todos los eventos (12)</button>
+                        <button class="filter-btn" data-filter="centros_culturales">Teatros y Centros Culturales</button>
+                        <button class="filter-btn" data-filter="festivales">Festivales y Ferias</button>
+                        <button class="filter-btn" data-filter="privados">Eventos Privados</button>
+                        <button class="filter-btn" data-filter="especial">Especiales</button>
+                    </div>
+
+                    <!-- GRID DE CARRETES DE INSTAGRAM -->
+                    <div class="instagram-feed-grid" id="instagram-feed-grid">
+                        <!-- Se renderiza dinámicamente desde data.js con portadas primero -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. VIDEOS DE MÚSICA PARA VER -->
+            <div class="section videos-section mpv-subsection" id="videos-mpv">
+                <div class="container">
+                    <div class="section-header center">
+                        <span class="section-tag">MÚSICA PARA VER · MATERIAL AUDIOVISUAL EN VIVO</span>
+                        <h2 class="section-title">Videos de Música Para Ver</h2>
+                        <p class="section-subtitle">Escucha y mira las interpretaciones audiovisuales en vivo del espectáculo MPV.</p>
+                    </div>
+
+                    <div class="videos-grid-header">
+                        <h3 id="mpv-videos-count">Interpretaciones de Música Para Ver (7 Videos)</h3>
+                        <a href="https://www.youtube.com/@lucianomagriniMPV" target="_blank" rel="noopener noreferrer" class="btn-channel-yt">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                            Suscribirse a Mi Canal @lucianomagriniMPV
+                        </a>
+                    </div>
+
+                    <div class="videos-grid" id="mpv-videos-grid">
+                        <!-- Se inyecta dinámicamente con los videos de la sección MPV -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. SOBRE EL ESPECTÁCULO MPV -->
+            <div class="section mpv-section mpv-subsection" id="mpv-espectaculo">
+                <div class="container">
+                    <div class="section-header center">
+                        <span class="section-tag">MÚSICA PARA VER · LA PROPUESTA</span>
+                        <h2 class="section-title">Sobre el Espectáculo</h2>
+                        <p class="section-subtitle">Una experiencia inmersiva donde imagen y música en directo dialogan en tiempo real.</p>
                     </div>
 
                     <div class="mpv-showcase-grid">
@@ -281,7 +366,7 @@
                                         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
                                             <polygon points="5 3 19 12 5 21 5 3"/>
                                         </svg>
-                                        Trailer oficial del espectáculo
+                                        Ver Trailer en pantalla completa
                                     </button>
                                     <a href="#rider-tecnico" class="btn btn-outline">
                                         Consultar Rider Técnico
@@ -304,32 +389,7 @@
                 </div>
             </div>
 
-            <!-- SUBSECCIÓN CARRETES DE FOTOS TIPO INSTAGRAM (DENTRO DE MÚSICA PARA VER) -->
-            <div class="section gallery-section mpv-subsection" id="galeria-eventos">
-                <div class="container">
-                    <div class="section-header center">
-                        <span class="section-tag">MÚSICA PARA VER · REGISTRO EN VIVO DE CONCIERTOS Y EVENTOS</span>
-                        <h2 class="section-title">Carretes de Presentaciones</h2>
-                        <p class="section-subtitle">Cada carrete muestra una locación donde he compartido mi música. Desliza las fotos de cada post para revivir los momentos.</p>
-                    </div>
-
-                    <!-- FILTROS POR CATEGORÍA -->
-                    <div class="gallery-filters" id="gallery-filters">
-                        <button class="filter-btn active" data-filter="all">Todos los eventos (12)</button>
-                        <button class="filter-btn" data-filter="centros_culturales">Teatros y Centros Culturales</button>
-                        <button class="filter-btn" data-filter="festivales">Festivales y Ferias</button>
-                        <button class="filter-btn" data-filter="privados">Eventos Privados</button>
-                        <button class="filter-btn" data-filter="especial">Especiales</button>
-                    </div>
-
-                    <!-- GRID DE CARRETES DE INSTAGRAM -->
-                    <div class="instagram-feed-grid" id="instagram-feed-grid">
-                        <!-- Se renderiza dinámicamente desde data.js con portadas primero -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- SUBSECCIÓN RIDER TÉCNICO (DENTRO DE MÚSICA PARA VER) -->
+            <!-- 5. SUBSECCIÓN RIDER TÉCNICO (DENTRO DE MÚSICA PARA VER) -->
             <div class="section rider-section mpv-subsection" id="rider-tecnico">
                 <div class="container">
                     <div class="section-header center">
@@ -403,147 +463,8 @@
         </section>
 
 
-        <!-- SECCIÓN DIEZ CUERDAS DÚO -->
-        <section class="section duo-section" id="diez-cuerdas-duo" data-nav-section>
-            <div class="section-ambient-glow duo-glow"></div>
-            <div class="container">
-                <div class="section-header center">
-                    <span class="section-tag">PROYECTO MUSICAL</span>
-                    <h2 class="section-title text-gradient">Diez Cuerdas Dúo</h2>
-                    <p class="section-subtitle">ESPACIO RESERVADO PARA EL CONTENIDO DE DIEZ CUERDAS DÚO</p>
-                </div>
-
-                <!-- Contenido editable: reemplaza este bloque cuando quieras agregar texto, fotos o videos de Diez Cuerdas Dúo -->
-                <div class="placeholder-showcase-card duo-card">
-                    <div class="placeholder-icon-badge" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75">
-                            <path d="M9 18V5l12-2v13"/>
-                            <circle cx="6" cy="18" r="3"/>
-                            <circle cx="18" cy="16" r="3"/>
-                        </svg>
-                    </div>
-                    <span class="placeholder-status-pill">Contenido próximamente</span>
-                    <h3 class="placeholder-title">Sección preparada para Diez Cuerdas Dúo</h3>
-                    <p class="placeholder-text">
-                        Próximamente encontrarás aquí la presentación artística, repertorio, fotografías y material audiovisual de <strong>Diez Cuerdas Dúo</strong>.
-                    </p>
-                    <div class="placeholder-slots-preview">
-                        <div class="placeholder-slot">
-                            <span class="slot-dot"></span>
-                            <span>Propuesta &amp; Biografía del Dúo</span>
-                        </div>
-                        <div class="placeholder-slot">
-                            <span class="slot-dot"></span>
-                            <span>Galería de Fotos &amp; Conciertos</span>
-                        </div>
-                        <div class="placeholder-slot">
-                            <span class="slot-dot"></span>
-                            <span>Repertorio &amp; Material Audiovisual</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- SECCIÓN SUNSET -->
-        <section class="section sunset-section" id="sunset" data-nav-section>
-            <div class="section-ambient-glow sunset-glow"></div>
-            <div class="container">
-                <div class="section-header center">
-                    <span class="section-tag">EXPERIENCIA AL ATARDECER</span>
-                    <h2 class="section-title sunset-title-gradient">Sunset</h2>
-                    <p class="section-subtitle">ESPACIO RESERVADO PARA EL CONTENIDO DE SUNSET</p>
-                </div>
-
-                <!-- Contenido editable: reemplaza este bloque cuando quieras agregar texto, fotos o videos de Sunset -->
-                <div class="placeholder-showcase-card sunset-card">
-                    <div class="placeholder-icon-badge sunset-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75">
-                            <path d="M17 18a5 5 0 0 0-10 0"/>
-                            <line x1="12" y1="9" x2="12" y2="2"/>
-                            <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/>
-                            <line x1="1" y1="18" x2="3" y2="18"/>
-                            <line x1="21" y1="18" x2="23" y2="18"/>
-                            <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/>
-                            <line x1="23" y1="22" x2="1" y2="22"/>
-                            <polyline points="16 5 12 9 8 5"/>
-                        </svg>
-                    </div>
-                    <span class="placeholder-status-pill sunset-pill">Contenido próximamente</span>
-                    <h3 class="placeholder-title">Sección preparada para Sunset</h3>
-                    <p class="placeholder-text">
-                        Próximamente compartiremos aquí toda la información, propuesta musical, fotografías y locaciones de <strong>Sunset</strong>.
-                    </p>
-                    <div class="placeholder-slots-preview">
-                        <div class="placeholder-slot">
-                            <span class="slot-dot sunset-dot"></span>
-                            <span>Concepto &amp; Ambientación Sunset</span>
-                        </div>
-                        <div class="placeholder-slot">
-                            <span class="slot-dot sunset-dot"></span>
-                            <span>Registro Fotográfico &amp; Videos</span>
-                        </div>
-                        <div class="placeholder-slot">
-                            <span class="slot-dot sunset-dot"></span>
-                            <span>Locaciones &amp; Fechas</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- SECCIÓN VIDEOS DE YOUTUBE -->
-        <section class="section videos-section" id="videos" data-nav-section>
-            <div class="container">
-                <div class="section-header center">
-                    <span class="section-tag">MATERIAL AUDIOVISUAL EN VIVO</span>
-                    <h2 class="section-title">Interpretaciones & Videos</h2>
-                    <p class="section-subtitle">Escucha y mira mis interpretaciones directamente desde la página.</p>
-                </div>
-
-                <!-- VIDEO DESTACADO: TRAILER OFICIAL -->
-                <div class="featured-video-card" id="featured-video-card">
-                    <div class="featured-video-player-container">
-                        <div class="video-facade" id="featured-facade" onclick="playFeaturedVideo('va-IkpnlCAE')">
-                            <img src="assets/trailer_cover.jpg" onerror="this.src='https://img.youtube.com/vi/va-IkpnlCAE/hqdefault.jpg'" alt="Trailer Música Para Ver" class="facade-thumbnail">
-                            <div class="facade-overlay"></div>
-                            <div class="play-button-pulse">
-                                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
-                                    <polygon points="5 3 19 12 5 21 5 3"/>
-                                </svg>
-                            </div>
-                            <div class="facade-badge">TRAILER OFICIAL</div>
-                            <div class="facade-info">
-                                <h3>Trailer Espectáculo Música para ver - MPV</h3>
-                                <p>Haz clic para reproducir en pantalla completa</p>
-                            </div>
-                        </div>
-                        <div class="video-iframe-holder" id="featured-iframe-holder"></div>
-                    </div>
-                </div>
-
-                <!-- GRILLA DE VIDEOS COMPLETA -->
-                <div class="videos-grid-header">
-                    <h3>Repertorio y Conciertos Disponibles (10 Videos)</h3>
-                    <a href="https://www.youtube.com/@lucianomagriniMPV" target="_blank" rel="noopener noreferrer" class="btn-channel-yt">
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                        </svg>
-                        Suscribirse a Mi Canal @lucianomagriniMPV
-                    </a>
-                </div>
-
-                <div class="videos-grid" id="videos-grid">
-                    <!-- Se inyecta dinámicamente con los 10 videos de Enlaces para usar.txt -->
-                </div>
-            </div>
-        </section>
-
-
-        <!-- SECCIÓN EVENTOS (HISTORIAL DE EVENTOS) -->
-        <section class="section events-history-section" id="eventos" data-nav-section>
+        <!-- PESTAÑA 3: EVENTOS (HISTORIAL DE EVENTOS) -->
+        <section class="section events-history-section tab-panel" id="eventos" data-tab-panel="eventos" role="tabpanel" hidden>
             <div class="container">
                 <div class="section-header center">
                     <span class="section-tag">RECORRIDO Y PRESENTACIONES</span>
@@ -603,22 +524,137 @@
         </section>
 
 
-        <!-- SECCIÓN CONTRATACIÓN PARA EVENTOS (CONTRATACIONES) -->
-        <section class="section booking-section" id="contratacion-eventos" data-nav-section>
+        <!-- PESTAÑA 4: SUNSET -->
+        <section class="section sunset-section tab-panel" id="sunset" data-tab-panel="sunset" role="tabpanel" hidden>
+            <div class="section-ambient-glow sunset-glow"></div>
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-tag">EXPERIENCIA AL ATARDECER</span>
+                    <h2 class="section-title sunset-title-gradient">Sunset</h2>
+                    <p class="section-subtitle">ESPACIO RESERVADO PARA EL CONTENIDO DE SUNSET</p>
+                </div>
+
+                <!-- Contenido editable: reemplaza este bloque cuando quieras agregar texto, fotos o videos de Sunset -->
+                <div class="placeholder-showcase-card sunset-card">
+                    <div class="placeholder-icon-badge sunset-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <path d="M17 18a5 5 0 0 0-10 0"/>
+                            <line x1="12" y1="9" x2="12" y2="2"/>
+                            <line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/>
+                            <line x1="1" y1="18" x2="3" y2="18"/>
+                            <line x1="21" y1="18" x2="23" y2="18"/>
+                            <line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/>
+                            <line x1="23" y1="22" x2="1" y2="22"/>
+                            <polyline points="16 5 12 9 8 5"/>
+                        </svg>
+                    </div>
+                    <span class="placeholder-status-pill sunset-pill">Contenido próximamente</span>
+                    <h3 class="placeholder-title">Sección preparada para Sunset</h3>
+                    <p class="placeholder-text">
+                        Próximamente compartiremos aquí toda la información, propuesta musical, fotografías y locaciones de <strong>Sunset</strong>.
+                    </p>
+                    <div class="placeholder-slots-preview">
+                        <div class="placeholder-slot">
+                            <span class="slot-dot sunset-dot"></span>
+                            <span>Concepto &amp; Ambientación Sunset</span>
+                        </div>
+                        <div class="placeholder-slot">
+                            <span class="slot-dot sunset-dot"></span>
+                            <span>Registro Fotográfico &amp; Videos</span>
+                        </div>
+                        <div class="placeholder-slot">
+                            <span class="slot-dot sunset-dot"></span>
+                            <span>Locaciones &amp; Fechas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PESTAÑA 5: DIEZ CUERDAS DÚO -->
+        <section class="section duo-section tab-panel" id="diez-cuerdas-duo" data-tab-panel="diez-cuerdas-duo" role="tabpanel" hidden>
+            <div class="section-ambient-glow duo-glow"></div>
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-tag">PROYECTO MUSICAL DE CÁMARA</span>
+                    <h2 class="section-title text-gradient">Diez Cuerdas Dúo</h2>
+                    <p class="section-subtitle">FORMATO ACÚSTICO CON REPERTORIO SELECCIONADO DE CUERDAS</p>
+                </div>
+
+                <!-- VIDEO DE DIEZ CUERDAS DÚO -->
+                <div class="videos-grid single-video-grid" id="duo-videos-grid">
+                    <!-- Se inyecta dinámicamente con el video Dossier Diez Cuerdas Dúo -->
+                </div>
+
+                <!-- Espacio adicional preparado para futuro contenido de Diez Cuerdas Dúo -->
+                <div class="placeholder-showcase-card duo-card duo-upcoming-note">
+                    <span class="placeholder-status-pill">Más material próximamente</span>
+                    <h3 class="placeholder-title">Próximamente sumaremos más contenido de Diez Cuerdas Dúo</h3>
+                    <p class="placeholder-text">
+                        Aquí también podrás explorar la biografía completa del dúo, galería de fotografías y próximas fechas de presentaciones.
+                    </p>
+                    <div class="placeholder-slots-preview">
+                        <div class="placeholder-slot">
+                            <span class="slot-dot"></span>
+                            <span>Propuesta &amp; Biografía del Dúo</span>
+                        </div>
+                        <div class="placeholder-slot">
+                            <span class="slot-dot"></span>
+                            <span>Galería de Fotos &amp; Conciertos</span>
+                        </div>
+                        <div class="placeholder-slot">
+                            <span class="slot-dot"></span>
+                            <span>Repertorio &amp; Fechas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PESTAÑA 6: TEMAS -->
+        <section class="section videos-section tab-panel" id="temas" data-tab-panel="temas" role="tabpanel" hidden>
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-tag">REPERTORIO AL VIOLÍN</span>
+                    <h2 class="section-title text-gradient">Temas con violín para escuchar y disfrutar</h2>
+                    <p class="section-subtitle">Escucha y disfruta mis interpretaciones en violín directamente desde la página.</p>
+                </div>
+
+                <div class="videos-grid-header">
+                    <h3 id="temas-videos-count">Temas disponibles</h3>
+                    <a href="https://www.youtube.com/@lucianomagriniMPV" target="_blank" rel="noopener noreferrer" class="btn-channel-yt">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                        Suscribirse a Mi Canal @lucianomagriniMPV
+                    </a>
+                </div>
+
+                <div class="videos-grid single-video-grid" id="temas-videos-grid">
+                    <!-- Se inyecta dinámicamente con el video exclusivo de Temas -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- PESTAÑA 7: CONTRATACIONES -->
+        <section class="section booking-section tab-panel" id="contrataciones" data-tab-panel="contrataciones" role="tabpanel" hidden>
             <div class="section-ambient-glow booking-glow"></div>
             <div class="container">
                 <div class="section-header center">
                     <span class="section-tag">RESERVAS Y PROPUESTAS A MEDIDA</span>
-                    <h2 class="section-title text-gradient">Contratación para Eventos</h2>
+                    <h2 class="section-title text-gradient">Contrataciones</h2>
                     <p class="section-subtitle">SHOWS EN VIVO Y AMBIENTACIONES PARA EVENTOS PRIVADOS, CORPORATIVOS Y CULTURALES</p>
                 </div>
 
                 <!-- SUBBLOQUE CONTRATACIONES (LISTO PARA CONFIGURAR) -->
-                <div class="booking-panel-card" id="contrataciones">
+                <div class="booking-panel-card" id="contrataciones-panel">
                     <div class="booking-panel-header">
                         <div>
                             <span class="booking-subtag">SECCIÓN EN CONFIGURACIÓN</span>
-                            <h3>Contrataciones</h3>
+                            <h3>Contratación para Eventos</h3>
                         </div>
                         <span class="placeholder-status-pill gold-pill">Próximamente</span>
                     </div>
@@ -827,13 +863,42 @@
         </div>
     </div>
 
+    <!-- MODAL DE CONFIRMACIÓN PARA SALIR A INSTAGRAM OFICIAL -->
+    <div class="confirm-modal" id="instagram-confirm-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="instagram-confirm-title">
+        <div class="confirm-modal-backdrop" onclick="closeInstagramConfirmModal()"></div>
+        <div class="confirm-modal-dialog">
+            <button class="confirm-modal-close" onclick="closeInstagramConfirmModal()" aria-label="Cerrar aviso">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="confirm-modal-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </div>
+            <span class="confirm-modal-tag">ENLACE EXTERNO</span>
+            <h3 id="instagram-confirm-title">¿Deseas salir al Instagram oficial?</h3>
+            <p class="confirm-modal-desc">
+                Estás por salir de esta página para visitar el perfil oficial <strong>@luciano.magrini.musica</strong> en Instagram.
+            </p>
+            <div class="confirm-modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeInstagramConfirmModal()">Quedarme aquí</button>
+                <a href="https://www.instagram.com/luciano.magrini.musica/" target="_blank" rel="noopener noreferrer" class="btn btn-instagram" id="instagram-confirm-go" onclick="closeInstagramConfirmModal()">
+                    Sí, ir al Instagram oficial
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- TOAST DE NOTIFICACIÓN -->
     <div class="toast-notification" id="toast-notification">
         <span id="toast-message"></span>
     </div>
 
     <!-- SCRIPTS -->
-    <script src="data.js"></script>
-    <script src="app.js?v=2"></script>
+    <script src="data.js?v=3"></script>
+    <script src="app.js?v=3"></script>
 </body>
 </html>

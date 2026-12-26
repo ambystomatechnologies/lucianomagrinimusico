@@ -604,11 +604,43 @@ button {
 .inicio-group,
 .mpv-group,
 #sobre-mi,
+#mpv-trailer,
 #galeria-eventos,
+#videos-mpv,
+#mpv-espectaculo,
 #rider-tecnico,
 #historial-eventos,
-#contrataciones {
+#contrataciones,
+#contrataciones-panel,
+#contacto {
     scroll-margin-top: 76px;
+}
+
+/* SISTEMA DE PESTAÑAS INDEPENDIENTES */
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.tab-panel--active {
+    display: block;
+    animation: tabFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tab-panel.section:not(#inicio),
+.tab-panel:not(#inicio) > .section:first-child {
+    padding-top: 8.75rem;
+    border-top: none;
+}
+
+@keyframes tabFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .section-header {
@@ -803,18 +835,18 @@ button {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.65rem;
-    margin-top: 1.75rem;
+    gap: 0.55rem;
+    margin-top: 1.5rem;
 }
 
 .mpv-subnav-pill {
     display: inline-flex;
     align-items: center;
-    padding: 0.48rem 1.15rem;
+    padding: 0.44rem 0.95rem;
     border-radius: var(--radius-full);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--text-secondary);
     background: rgba(56, 189, 248, 0.07);
@@ -1042,9 +1074,49 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 0.75rem;
     padding: 0.9rem 1.15rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     background: rgba(18, 20, 28, 0.9);
+    transition: background var(--transition-fast);
+}
+
+.insta-header-clickable {
+    cursor: pointer;
+}
+
+.insta-header-clickable:hover,
+.insta-header-clickable:focus-visible {
+    background: rgba(56, 189, 248, 0.09);
+    outline: none;
+}
+
+.insta-header-clickable:hover .insta-title {
+    color: var(--accent-blue);
+}
+
+.insta-header-clickable:hover .insta-avatar {
+    transform: scale(1.06);
+}
+
+.insta-header-clickable:hover .insta-ext-icon {
+    color: var(--accent-blue);
+    transform: translate(1px, -1px);
+}
+
+.insta-header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+}
+
+.insta-ext-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
 .insta-profile {
@@ -1063,6 +1135,7 @@ button {
     background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) border-box;
     padding: 2px;
     flex-shrink: 0;
+    transition: transform var(--transition-fast);
 }
 
 .insta-info {
@@ -1452,6 +1525,36 @@ button {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 1.75rem;
+}
+
+.videos-grid.single-video-grid {
+    grid-template-columns: minmax(0, 680px);
+    justify-content: center;
+}
+
+.videos-grid.single-video-grid .video-thumb-play {
+    width: 64px;
+    height: 64px;
+}
+
+.videos-grid.single-video-grid .video-card-body {
+    padding: 1.5rem 1.75rem;
+}
+
+.videos-grid.single-video-grid .video-card-title {
+    font-size: 1.2rem;
+}
+
+.videos-grid.single-video-grid .video-card-desc {
+    font-size: 0.92rem;
+}
+
+.mpv-featured-trailer {
+    margin-bottom: 0;
+}
+
+.duo-upcoming-note {
+    margin-top: 3rem;
 }
 
 .video-card {
@@ -2537,6 +2640,140 @@ button {
     color: var(--text-secondary);
 }
 
+/* MODAL DE CONFIRMACIÓN INSTAGRAM */
+.confirm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+}
+
+.confirm-modal.active {
+    display: flex;
+}
+
+.confirm-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 4, 6, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: fadeIn 0.2s ease forwards;
+}
+
+.confirm-modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    background: var(--bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    z-index: 10;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85);
+    animation: zoomIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    overflow: hidden;
+}
+
+.confirm-modal-dialog::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.confirm-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: all var(--transition-fast);
+}
+
+.confirm-modal-close:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+}
+
+.confirm-modal-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 1.15rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(240, 148, 51, 0.2), rgba(220, 39, 67, 0.25), rgba(188, 24, 136, 0.25));
+    border: 1px solid rgba(225, 48, 108, 0.45);
+    color: #f472b6;
+    box-shadow: 0 0 28px rgba(225, 48, 108, 0.25);
+}
+
+.confirm-modal-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: #f472b6;
+    text-transform: uppercase;
+    margin-bottom: 0.55rem;
+}
+
+.confirm-modal-dialog h3 {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+}
+
+.confirm-modal-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+}
+
+.confirm-modal-desc strong {
+    color: #ffffff;
+}
+
+.confirm-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+}
+
+.btn-instagram {
+    background: linear-gradient(135deg, #f09433 0%, #dc2743 52%, #bc1888 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 22px rgba(220, 39, 67, 0.35);
+}
+
+.btn-instagram:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(220, 39, 67, 0.5);
+    color: #ffffff;
+}
+
 /* TOAST NOTIFICACIÓN */
 .toast-notification {
     position: fixed;
@@ -2578,7 +2815,7 @@ button {
    Optimizado para pantallas móviles, tablets y pantallas compactas
    ========================================================================== */
 
-@media (max-width: 1400px) {
+@media (max-width: 1240px) {
     .brand-signature {
         font-size: 1.75rem;
     }
@@ -2602,7 +2839,7 @@ button {
     }
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1080px) {
     /* Activar menú desplegable antes de que los 7 enlaces se amontonen */
     .nav-container {
         padding: 0.7rem 1.25rem;
@@ -2841,6 +3078,23 @@ button {
     /* Secciones generales */
     .section {
         padding: 4.5rem 0;
+    }
+
+    .tab-panel.section:not(#inicio),
+    .tab-panel:not(#inicio) > .section:first-child {
+        padding-top: 6.5rem;
+    }
+
+    .confirm-modal-dialog {
+        padding: 2rem 1.25rem 1.5rem;
+    }
+
+    .confirm-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .confirm-modal-actions .btn {
+        width: 100%;
     }
 
     .container {

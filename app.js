@@ -6,8 +6,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     initNavbar();
     renderInstagramFeed();
-    renderVideosGrid();
+    renderAllVideoSections();
     initFilters();
+    initTabs();
     initFooterYear();
     initKeyboardListeners();
 });
@@ -62,9 +63,15 @@ function renderInstagramFeed() {
                   onclick="scrollToSlide(${eventIdx}, ${dotIdx})"></span>
         `).join('');
 
-        // Card HTML completo estilo Instagram
+        // Card HTML completo estilo Instagram (encabezado interactivo hacia Instagram oficial con confirmación)
         card.innerHTML = `
-            <header class="insta-header">
+            <header class="insta-header insta-header-clickable"
+                    role="button"
+                    tabindex="0"
+                    title="Ir al Instagram oficial @luciano.magrini.musica"
+                    aria-label="Ir al Instagram oficial de Luciano Magrini desde ${event.title}"
+                    onclick="openInstagramConfirmModal()"
+                    onkeydown="handleInstagramHeaderKeydown(event)">
                 <div class="insta-profile">
                     <img src="assets/luciano_portrait.jpg" alt="Luciano Magrini" class="insta-avatar">
                     <div class="insta-info">
@@ -78,7 +85,16 @@ function renderInstagramFeed() {
                         </span>
                     </div>
                 </div>
-                <span class="insta-header-badge">${event.count} fotos</span>
+                <div class="insta-header-right">
+                    <span class="insta-header-badge">${event.count} fotos</span>
+                    <span class="insta-ext-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </span>
+                </div>
             </header>
 
             <div class="insta-media-viewport" id="viewport-${eventIdx}">
@@ -259,39 +275,100 @@ function closeLightbox() {
 }
 
 /**
- * REPRODUCCIÓN DE VIDEOS DE YOUTUBE
+ * MODAL DE CONFIRMACIÓN PARA SALIR AL INSTAGRAM OFICIAL
  */
-function renderVideosGrid() {
-    const grid = document.getElementById('videos-grid');
-    if (!grid || !PORTFOLIO_DATA || !PORTFOLIO_DATA.videos) return;
+function openInstagramConfirmModal() {
+    const modal = document.getElementById('instagram-confirm-modal');
+    if (!modal) return;
+
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeInstagramConfirmModal() {
+    const modal = document.getElementById('instagram-confirm-modal');
+    if (!modal) return;
+
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+}
+
+function handleInstagramHeaderKeydown(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openInstagramConfirmModal();
+    }
+}
+
+/**
+ * REPRODUCCIÓN DE VIDEOS DE YOUTUBE POR SECCIÓN
+ */
+function createVideoCard(video) {
+    const card = document.createElement('div');
+    card.className = 'video-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.onclick = () => openVideoModal(video.id, video.title, video.description);
+    card.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openVideoModal(video.id, video.title, video.description);
+        }
+    };
+
+    const thumbUrl = `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
+
+    card.innerHTML = `
+        <div class="video-thumb-wrapper">
+            <img src="${thumbUrl}" alt="${video.title}" class="video-thumb-img" loading="lazy">
+            <div class="video-thumb-play">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+            </div>
+            <span class="video-category-tag">${video.categoryLabel}</span>
+        </div>
+        <div class="video-card-body">
+            <h4 class="video-card-title">${video.title}</h4>
+            <p class="video-card-desc">${video.description}</p>
+        </div>
+    `;
+
+    return card;
+}
+
+function renderVideoList(gridId, videos, countElId, countPrefix) {
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
 
     grid.innerHTML = '';
+    grid.classList.toggle('single-video-grid', videos.length === 1);
 
-    PORTFOLIO_DATA.videos.forEach((video) => {
-        const card = document.createElement('div');
-        card.className = 'video-card';
-        card.onclick = () => openVideoModal(video.id, video.title, video.description);
-
-        const thumbUrl = `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
-
-        card.innerHTML = `
-            <div class="video-thumb-wrapper">
-                <img src="${thumbUrl}" alt="${video.title}" class="video-thumb-img" loading="lazy">
-                <div class="video-thumb-play">
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                        <polygon points="5 3 19 12 5 21 5 3"/>
-                    </svg>
-                </div>
-                <span class="video-category-tag">${video.categoryLabel}</span>
-            </div>
-            <div class="video-card-body">
-                <h4 class="video-card-title">${video.title}</h4>
-                <p class="video-card-desc">${video.description}</p>
-            </div>
-        `;
-
-        grid.appendChild(card);
+    videos.forEach((video) => {
+        grid.appendChild(createVideoCard(video));
     });
+
+    if (countElId) {
+        const countEl = document.getElementById(countElId);
+        if (countEl) {
+            const label = videos.length === 1 ? '1 Video' : `${videos.length} Videos`;
+            countEl.textContent = `${countPrefix} (${label})`;
+        }
+    }
+}
+
+function renderAllVideoSections() {
+    if (!PORTFOLIO_DATA || !PORTFOLIO_DATA.videos) return;
+
+    const mpvVideos = PORTFOLIO_DATA.videos.filter(v => v.section === 'mpv' && !v.isFeatured);
+    const duoVideos = PORTFOLIO_DATA.videos.filter(v => v.section === 'diez-cuerdas-duo');
+    const temasVideos = PORTFOLIO_DATA.videos.filter(v => v.section === 'temas');
+
+    renderVideoList('mpv-videos-grid', mpvVideos, 'mpv-videos-count', 'Interpretaciones de Música Para Ver');
+    renderVideoList('duo-videos-grid', duoVideos);
+    renderVideoList('temas-videos-grid', temasVideos, 'temas-videos-count', 'Temas disponibles');
 }
 
 function playFeaturedVideo(videoId) {
@@ -306,6 +383,13 @@ function playFeaturedVideo(videoId) {
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                 allowfullscreen></iframe>
     `;
+}
+
+function resetFeaturedVideo() {
+    const holder = document.getElementById('featured-iframe-holder');
+    const facade = document.getElementById('featured-facade');
+    if (holder) holder.innerHTML = '';
+    if (facade) facade.style.display = '';
 }
 
 function openTrailerModal() {
@@ -407,6 +491,7 @@ function initKeyboardListeners() {
     document.addEventListener('keydown', (e) => {
         const lightbox = document.getElementById('lightbox-modal');
         const videoModal = document.getElementById('video-modal');
+        const instagramModal = document.getElementById('instagram-confirm-modal');
 
         if (lightbox && lightbox.classList.contains('active')) {
             if (e.key === 'Escape') closeLightbox();
@@ -417,7 +502,140 @@ function initKeyboardListeners() {
         if (videoModal && videoModal.classList.contains('active')) {
             if (e.key === 'Escape') closeVideoModal();
         }
+
+        if (instagramModal && instagramModal.classList.contains('active')) {
+            if (e.key === 'Escape') closeInstagramConfirmModal();
+        }
     });
+}
+
+/**
+ * NAVEGACIÓN POR PESTAÑAS INDEPENDIENTES
+ */
+const TAB_ROUTE_MAP = {
+    'inicio': { tab: 'inicio' },
+    'sobre-mi': { tab: 'inicio', scrollTarget: 'sobre-mi' },
+    'musica-para-ver': { tab: 'musica-para-ver' },
+    'mpv-trailer': { tab: 'musica-para-ver', scrollTarget: 'mpv-trailer' },
+    'galeria-eventos': { tab: 'musica-para-ver', scrollTarget: 'galeria-eventos' },
+    'videos-mpv': { tab: 'musica-para-ver', scrollTarget: 'videos-mpv' },
+    'mpv-espectaculo': { tab: 'musica-para-ver', scrollTarget: 'mpv-espectaculo' },
+    'rider-tecnico': { tab: 'musica-para-ver', scrollTarget: 'rider-tecnico' },
+    'eventos': { tab: 'eventos' },
+    'historial-eventos': { tab: 'eventos', scrollTarget: 'historial-eventos' },
+    'sunset': { tab: 'sunset' },
+    'diez-cuerdas-duo': { tab: 'diez-cuerdas-duo' },
+    'temas': { tab: 'temas' },
+    'videos': { tab: 'temas' },
+    'contrataciones': { tab: 'contrataciones' },
+    'contratacion-eventos': { tab: 'contrataciones' },
+    'contrataciones-panel': { tab: 'contrataciones', scrollTarget: 'contrataciones-panel' }
+};
+
+let activeTabId = 'inicio';
+
+function activateTab(tabId, options = {}) {
+    const { scrollTarget = null, updateHash = true, smoothScroll = false } = options;
+    const panels = document.querySelectorAll('[data-tab-panel]');
+    const navItems = document.querySelectorAll('.nav-link[data-tab]');
+    const targetPanel = document.querySelector(`[data-tab-panel="${tabId}"]`);
+
+    if (!targetPanel) return;
+
+    // Detener el trailer incrustado si se cambia fuera de Música Para Ver
+    if (activeTabId === 'musica-para-ver' && tabId !== 'musica-para-ver') {
+        resetFeaturedVideo();
+    }
+
+    activeTabId = tabId;
+
+    panels.forEach(panel => {
+        const isTarget = panel.dataset.tabPanel === tabId;
+        panel.hidden = !isTarget;
+        panel.classList.toggle('tab-panel--active', isTarget);
+    });
+
+    navItems.forEach(item => {
+        const isActive = item.dataset.tab === tabId;
+        item.classList.toggle('active', isActive);
+        item.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+
+    if (updateHash) {
+        const nextHash = `#${scrollTarget || tabId}`;
+        if (window.location.hash !== nextHash) {
+            history.pushState(null, '', nextHash);
+        }
+    }
+
+    if (scrollTarget) {
+        requestAnimationFrame(() => {
+            const el = document.getElementById(scrollTarget);
+            if (el) {
+                el.scrollIntoView({ behavior: smoothScroll ? 'smooth' : 'instant', block: 'start' });
+            }
+        });
+    } else {
+        window.scrollTo({ top: 0, behavior: smoothScroll ? 'smooth' : 'instant' });
+    }
+}
+
+function handleHashRoute(smoothScroll = false) {
+    const rawHash = (window.location.hash || '').replace('#', '').trim();
+    if (!rawHash) {
+        activateTab('inicio', { updateHash: false, smoothScroll });
+        return;
+    }
+
+    if (rawHash === 'contacto') {
+        const contactEl = document.getElementById('contacto');
+        if (contactEl) {
+            contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+    }
+
+    const route = TAB_ROUTE_MAP[rawHash];
+    if (route) {
+        activateTab(route.tab, {
+            scrollTarget: route.scrollTarget || null,
+            updateHash: false,
+            smoothScroll
+        });
+    } else {
+        activateTab('inicio', { updateHash: false, smoothScroll });
+    }
+}
+
+function initTabs() {
+    const navItems = document.querySelectorAll('.nav-link[data-tab]');
+    const tabLinks = document.querySelectorAll('[data-tab-link]');
+
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetTab = item.dataset.tab;
+            activateTab(targetTab, { updateHash: true, smoothScroll: false });
+        });
+    });
+
+    tabLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetTab = link.dataset.tabLink;
+            const scrollTarget = link.dataset.scrollTarget || null;
+            activateTab(targetTab, {
+                scrollTarget,
+                updateHash: true,
+                smoothScroll: Boolean(scrollTarget)
+            });
+        });
+    });
+
+    window.addEventListener('hashchange', () => handleHashRoute(true));
+    window.addEventListener('popstate', () => handleHashRoute(false));
+
+    handleHashRoute(false);
 }
 
 /**
@@ -455,34 +673,6 @@ function initNavbar() {
             });
         });
     }
-
-    // Observador para resaltar sección activa en menú (incluyendo bloques agrupados)
-    const sections = document.querySelectorAll('section[data-nav-section][id]');
-    const navItems = document.querySelectorAll('.nav-link');
-
-    const updateActiveNav = () => {
-        if (!sections.length) return;
-
-        let current = sections[0].getAttribute('id');
-        const scrollPosition = window.scrollY + 140;
-
-        sections.forEach(section => {
-            if (scrollPosition >= section.offsetTop) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navItems.forEach(item => {
-            item.classList.remove('active');
-            if (item.getAttribute('href') === `#${current}`) {
-                item.classList.add('active');
-            }
-        });
-    };
-
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    window.addEventListener('hashchange', updateActiveNav);
-    updateActiveNav();
 }
 
 function initFooterYear() {

@@ -241,6 +241,7 @@ const PORTFOLIO_DATA = {
         {
                 "id": "va-IkpnlCAE",
                 "title": "Trailer Oficial: Música Para Ver (MPV)",
+                "section": "mpv",
                 "category": "destacado",
                 "categoryLabel": "Mi Trailer Oficial",
                 "description": "Mi espectáculo audiovisual con música en vivo que recorre paisajes cinematográficos y grandes emociones.",
@@ -249,6 +250,7 @@ const PORTFOLIO_DATA = {
         {
                 "id": "lAPawiscRY4",
                 "title": "Hay otros mundos pero están en este",
+                "section": "mpv",
                 "category": "original",
                 "categoryLabel": "Mi Obra Original",
                 "description": "Mi composición inmersiva con paisajes patagónicos y narrativa visual de alto impacto.",
@@ -257,6 +259,7 @@ const PORTFOLIO_DATA = {
         {
                 "id": "K1iGEL_OJyo",
                 "title": "Recuerdos del Ypacaraí - MPV",
+                "section": "mpv",
                 "category": "clasico",
                 "categoryLabel": "Clásico Latinoamericano",
                 "description": "Mi interpretación en violín solista con arreglos orquestales en vivo.",
@@ -265,6 +268,7 @@ const PORTFOLIO_DATA = {
         {
                 "id": "WSNF9kkek8Q",
                 "title": "Uno - Tango al Violín (MPV)",
+                "section": "mpv",
                 "category": "tango",
                 "categoryLabel": "Tango al Violín",
                 "description": "Mi versión al violín de la inmortal obra de Mariano Mores y Enrique Santos Discépolo.",
@@ -273,6 +277,7 @@ const PORTFOLIO_DATA = {
         {
                 "id": "ijTb10AWijU",
                 "title": "La Califfa - Ennio Morricone",
+                "section": "mpv",
                 "category": "cine",
                 "categoryLabel": "Banda Sonora",
                 "description": "Mi homenaje a la emotiva melodía del maestro Ennio Morricone junto a visuales de la naturaleza.",
@@ -281,6 +286,7 @@ const PORTFOLIO_DATA = {
         {
                 "id": "JXwNvPdq_P8",
                 "title": "Pink Floyd - High Hopes (MPV)",
+                "section": "mpv",
                 "category": "rock",
                 "categoryLabel": "Rock Sinfónico",
                 "description": "Mi reinterpretación acústica y sinfónica del legendario tema de Pink Floyd.",
@@ -288,7 +294,8 @@ const PORTFOLIO_DATA = {
         },
         {
                 "id": "KFSrlQgoXxc",
-                "title": "Pink Floyd - The Wall / Comfortably Numb",
+                "title": "Pink Floyd - The big gig in the sky",
+                "section": "mpv",
                 "category": "rock",
                 "categoryLabel": "Rock Sinfónico",
                 "description": "Fuerza escénica y emotividad melódica con mi violín sobre visuales espaciales.",
@@ -297,6 +304,7 @@ const PORTFOLIO_DATA = {
         {
                 "id": "-ZH4BH-nktk",
                 "title": "La Pantera Rosa - Henry Mancini",
+                "section": "mpv",
                 "category": "cine",
                 "categoryLabel": "Cine Clásico",
                 "description": "Mi arreglo lúdico y elegante para violín solista y banda sonora.",
@@ -305,6 +313,7 @@ const PORTFOLIO_DATA = {
         {
                 "id": "a1MzuDzIC6E",
                 "title": "Dossier Diez Cuerdas Dúo",
+                "section": "diez-cuerdas-duo",
                 "category": "camara",
                 "categoryLabel": "Música de Cámara",
                 "description": "Mi proyecto en formato acústico Diez Cuerdas Dúo con repertorio seleccionado de cuerdas.",
@@ -312,10 +321,11 @@ const PORTFOLIO_DATA = {
         },
         {
                 "id": "3ZqEHjiBRTY",
-                "title": "Temas con violín para difusión y eventos",
-                "category": "eventos",
-                "categoryLabel": "Repertorio para Eventos",
-                "description": "Muestra de mi repertorio versátil para fiestas, bodas, convenciones y turismo de alta gama.",
+                "title": "Temas con violín para escuchar y disfrutar",
+                "section": "temas",
+                "category": "temas",
+                "categoryLabel": "Temas al Violín",
+                "description": "Selección de interpretaciones en violín para escuchar, disfrutar y compartir en distintos formatos y eventos.",
                 "isFeatured": false
         }
 ]
